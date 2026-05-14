@@ -1,0 +1,12 @@
+@if (places().length > 0) {
+  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+    @for (place of places(); track place.id) {
+      <app-place-card [place]="place" />
+    }
+  </div>
+} @else if (hasSearched()) {
+  <div class="text-center py-20 text-gray-400">
+    <p class="text-base font-medium">No places found.</p>
+    <p class="text-sm mt-1">Try a different keyword or location.</p>
+  </div>
+}

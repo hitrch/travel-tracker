@@ -1,0 +1,18 @@
+<div
+  (click)="goToDetail()"
+  class="bg-white rounded-xl border border-gray-200 shadow-sm p-4 flex flex-col gap-2 cursor-pointer hover:shadow-md transition-shadow"
+>
+  <h3 class="font-semibold text-gray-800 text-sm leading-snug">{{ place().title }}</h3>
+
+  @if (place().description) {
+    <p class="text-xs text-gray-500 line-clamp-2">{{ place().description }}</p>
+  }
+
+  @if (place().dist !== undefined) {
+    <p class="text-xs text-gray-400">{{ place().dist! | distance }} away</p>
+  }
+
+  <button type="button" (click)="toggleWishlist($event)" [class]="btnClass()">
+    {{ isSaved() ? '✓ Saved' : '+ Save' }}
+  </button>
+</div>
