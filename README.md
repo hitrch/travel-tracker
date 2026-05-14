@@ -1,59 +1,58 @@
-# TravelTracker
+# Travel Places Tracker
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 20.3.26.
+A web app for discovering and saving tourist places. Search Wikipedia for places near a city or your current location, view details and photos, and build a personal wishlist that persists across sessions.
 
-## Development server
+## Features
 
-To start a local development server, run:
+- **Search** by keyword + city or geolocation (10 km radius)
+- **Place detail** — Wikipedia extract, photo gallery, and a link to the full article
+- **Wishlist** — save and remove places; list survives page reloads via `localStorage`
+- **Cache** — repeated searches for the same query are served from memory for 10 minutes, no extra API calls
+- **Search state** — results and form inputs are preserved when navigating away and back
 
-```bash
-ng serve
-```
+## Stack
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+- Angular 20 — standalone components, signals, OnPush change detection, lazy-loaded routes
+- Tailwind CSS v4
+- [Wikipedia Action API](https://www.mediawiki.org/wiki/API:Main_page) — text search and geosearch
+- [Wikipedia REST API](https://www.mediawiki.org/wiki/API:REST_API) — page summaries and photo galleries
+- No API key required
 
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
-
-```bash
-ng generate component component-name
-```
-
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+## Getting started
 
 ```bash
-ng generate --help
+npm install
+npm start
 ```
 
-## Building
+Open `http://localhost:4200`.
 
-To build the project run:
+## Build
 
 ```bash
-ng build
+npm run build
 ```
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+Output goes to `dist/travel-tracker`.
 
-## Running unit tests
+## Project structure
 
-To execute unit tests with the [Karma](https://karma-runner.github.io) test runner, use the following command:
-
-```bash
-ng test
+```
+src/app/
+  core/
+    models/         # Place, PlaceDetail, SearchLocation interfaces
+    services/       # CacheService, WishlistService, PlacesApiService, SearchStateService
+  features/
+    search/         # Search form, PlaceListComponent, PlaceCardComponent
+    place-detail/   # Detail view with photos
+    wishlist/       # Saved places list
+  shared/
+    nav/            # Navigation bar with wishlist badge
+    pipes/          # DistancePipe
 ```
 
-## Running end-to-end tests
+## Known limitations
 
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+- **No ratings** — Wikipedia does not provide place ratings
+- **No user tips/reviews** — Wikipedia article extracts are shown instead
+- Geosearch keyword filtering is title-only; results depend on how Wikipedia articles are named

@@ -45,6 +45,7 @@ interface WikiMediaItem {
   showInGallery?: boolean;
   thumbnail?: { source: string };
   original?: { source: string };
+  srcset?: { src: string; scale: string }[];
 }
 
 interface WikiMediaList {
@@ -143,7 +144,11 @@ export class PlacesApiService {
   private toPlaceDetail(summary: WikiSummary, media: WikiMediaList): PlaceDetail {
     const images = media.items
       .filter(i => i.type === 'image' && i.showInGallery)
-      .map(i => i.thumbnail?.source ?? i.original?.source)
+      .map(i => {
+        const src = i.thumbnail?.source ?? i.srcset?.[0]?.src;
+        if (!src) return null;
+        return src.startsWith('//') ? `https:${src}` : src;
+      })
       .filter((s): s is string => !!s)
       .slice(0, 9);
 
